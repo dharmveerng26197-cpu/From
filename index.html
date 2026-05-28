@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Form</title>
+    <style>
+        body {
+            background-color: #5E4BCE;
+            color: white;
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+            font-weight: bold;
+            padding: 20px;
+        }
+        table {
+            width: 100%;
+            max-width: 700px;
+            border-collapse: collapse;
+        }
+        td {
+            padding: 8px 4px;
+            vertical-align: top;
+        }
+        .label-cell {
+            width: 25%;
+            text-transform: uppercase;
+        }
+        .input-cell {
+            width: 75%;
+        }
+        input[type="text"], input[type="email"], input[type="tel"], select, textarea {
+            padding: 4px;
+            font-size: 14px;
+            border: 1px solid #ccc;
+        }
+        .text-field {
+            width: 250px;
+        }
+        .hint {
+            font-weight: normal;
+            font-size: 13px;
+            margin-left: 5px;
+        }
+        textarea {
+            width: 350px;
+            height: 80px;
+            resize: vertical;
+        }
+        .q-table {
+            width: 100%;
+            margin-top: 5px;
+            color: white;
+        }
+        .q-table th {
+            font-weight: normal;
+            text-align: left;
+            padding: 4px;
+        }
+        .q-table td {
+            padding: 4px;
+        }
+        .q-table input[type="text"] {
+            width: 90%;
+        }
+        .q-hint {
+            font-weight: normal;
+            font-size: 12px;
+            text-align: center;
+        }
+        .buttons-container {
+            text-align: center;
+            padding-top: 20px;
+        }
+        input[type="submit"], input[type="reset"] {
+            padding: 4px 12px;
+            font-size: 14px;
+            cursor: pointer;
+            background-color: #f0f0f0;
+            border: 1px solid #767676;
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body>
+
+    <form action="#" method="post">
+        <table>
+            <!-- First Name -->
+            <tr>
+                <td class="label-cell">First Name</td>
+                <td class="input-cell">
+                    <input type="text" class="text-field" name="firstname" maxlength="30" pattern="[A-Za-z]+" required>
+                    <span class="hint">(max 30 characters a-z and A-Z)</span>
+                </td>
+            </tr>
+
+            <!-- Last Name -->
+            <tr>
+                <td class="label-cell">Last Name</td>
+                <td class="input-cell">
+                    <input type="text" class="text-field" name="lastname" maxlength="30" pattern="[A-Za-z]+" required>
+                    <span class="hint">(max 30 characters a-z and A-Z)</span>
+                </td>
+            </tr>
+
+            <!-- Date of Birth -->
+            <tr>
+                <td class="label-cell">Date of Birth</td>
+                <td class="input-cell">
+                    Day: 
+                    <select name="dob-day">
+                        <script>
+                            for(let i=1; i<=31; i++) document.write(`<option value="${i}">${i}</option>`);
+                        </script>
+                    </select>
+                    Month: 
+                    <select name="dob-month">
+                        <option value="Jan">Jan</option>
+                        <option value="Feb">Feb</option>
+                        <option value="Mar">Mar</option>
+                        <option value="Apr">Apr</option>
+                        <option value="May">May</option>
+                        <option value="Jun">Jun</option>
+                        <option value="Jul">Jul</option>
+                        <option value="Aug">Aug</option>
+                        <option value="Sep">Sep</option>
+                        <option value="Oct">Oct</option>
+                        <option value="Nov">Nov</option>
+                        <option value="Dec">Dec</option>
+                    </select>
+                    Year: 
+                    <select name="dob-year">
+                        <script>
+                            for(let i=2026; i>=1950; i--) document.write(`<option value="${i}">${i}</option>`);
+                        </script>
+                    </select>
+                </td>
+            </tr>
+
+            <!-- Email ID -->
+            <tr>
+                <td class="label-cell">Email ID</td>
+                <td class="input-cell">
+                    <input type="email" class="text-field" name="email" required>
+                </td>
+            </tr>
+
+            <!-- Mobile Number -->
+            <tr>
+                <td class="label-cell">Mobile Number</td>
+                <td class="input-cell">
+                    <input type="tel" class="text-field" name="mobile" pattern="[0-9]{10}" maxlength="10" required>
+                    <span class="hint">(10 digit number)</span>
+                </td>
+            </tr>
+
+            <!-- Gender -->
+            <tr>
+                <td class="label-cell">Gender</td>
+                <td class="input-cell">
+                    Male <input type="radio" name="gender" value="Male" required>
+                    Female <input type="radio" name="gender" value="Female">
+                </td>
+            </tr>
+
+            <!-- Address -->
+            <tr>
+                <td class="label-cell">Address</td>
+                <td class="input-cell">
+                    <textarea name="address" required></textarea>
+                </td>
+            </tr>
+
+            <!-- City -->
+            <tr>
+                <td class="label-cell">City</td>
+                <td class="input-cell">
+                    <input type="text" class="text-field" name="city" maxlength="30" pattern="[A-Za-z]+" required>
+                    <span class="hint">(max 30 characters a-z and A-Z)</span>
+                </td>
+            </tr>
+
+            <!-- Pin Code -->
+            <tr>
+                <td class="label-cell">Pin Code</td>
+                <td class="input-cell">
+                    <input type="text" class="text-field" name="pincode" pattern="[0-9]{6}" maxlength="6" required>
+                    <span class="hint">(6 digit number)</span>
+                </td>
+            </tr>
+
+            <!-- State -->
+            <tr>
+                <td class="label-cell">State</td>
+                <td class="input-cell">
+                    <input type="text" class="text-field" name="state" maxlength="30" pattern="[A-Za-z]+" required>
+                    <span class="hint">(max 30 characters a-z and A-Z)</span>
+                </td>
+            </tr>
+
+            <!-- Country -->
+            <tr>
+                <td class="label-cell">Country</td>
+                <td class="input-cell">
+                    <input type="text" class="text-field" name="country" value="India">
+                </td>
+            </tr>
+
+            <!-- Hobbies -->
+            <tr>
+                <td class="label-cell">Hobbies</td>
+                <td class="input-cell">
+                    Drawing <input type="checkbox" name="hobbies" value="Drawing">
+                    Singing <input type="checkbox" name="hobbies" value="Singing">
+                    Dancing <input type="checkbox" name="hobbies" value="Dancing">
+                    Sketching <input type="checkbox" name="hobbies" value="Sketching">
+                    <br><br>
+                    Others <input type="checkbox" name="hobbies" value="Others">
+                    <input type="text" class="text-field" name="other_hobby" style="margin-left: 10px;">
+                </td>
+            </tr>
+
+            <!-- Qualification -->
+            <tr>
+                <td class="label-cell">Qualification</td>
+                <td class="input-cell">
+                    <table class="q-table">
+                        <tr>
+                            <th style="width: 5%;">Sl.No.</th>
+                            <th style="width: 25%;">Examination</th>
+                            <th style="width: 25%;">Board</th>
+                            <th style="width: 25%;">Percentage</th>
+                            <th style="width: 20%;">Year of Passing</th>
+                        </tr>
+                        <tr>
+                            <td>1</td>
+                            <td>Class X</td>
+                            <td><input type="text" name="class10_board" maxlength="10"></td>
+                            <td><input type="text" name="class10_percent"></td>
+                            <td><input type="text" name="class10_year"></td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>Class XII</td>
+                            <td><input type="text" name="class12_board" maxlength="10"></td>
+                            <td><input type="text" name="class12_percent"></td>
+                            <td><input type="text" name="class12_year"></td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td>Graduation</td>
+                            <td><input type="text" name="grad_board" maxlength="10"></td>
+                            <td><input type="text" name="grad_percent"></td>
+                            <td><input type="text" name="grad_year"></td>
+                        </tr>
+                        <tr>
+                            <td>4</td>
+                            <td>Masters</td>
+                            <td><input type="text" name="masters_board" maxlength="10"></td>
+                            <td><input type="text" name="masters_percent"></td>
+                            <td><input type="text" name="masters_year"></td>
+                        </tr>
+                        <tr>
+                          
